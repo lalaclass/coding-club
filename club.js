@@ -16,7 +16,7 @@ const IC = {
 };
 const svg = k => `<svg viewBox="0 0 24 24">${IC[k]}</svg>`;
 let zepOpen = false, opened = null;   // opened = 선생님 페이지 스위치 상태 {g12, g36, world …}, 아직 못 읽었으면 null
-const OURS = 'https://dlrka0131-cyber.github.io/';
+const OURS = 'https://lalaclass.github.io/';
 // 우리 사이트로 들어갈 때 지금 자리를 적어 둠 → 그 사이트의 '처음으로'(home.js)가 여기로 돌아옴
 document.addEventListener('click', e => {
   if (e.target.closest('a[data-ours]')) try { localStorage.setItem('clubBack', location.pathname + location.hash); } catch (err) {}
