@@ -1,5 +1,5 @@
 // ZEP과 잠그는 사이트의 열림 상태 (Firebase turtle-coding 프로젝트 → Firestore codingclub/zep 문서)
-// 문서 모양: { g12: true/false, g36: true/false, world: true/false(3D 세상 만들기), koko: (코코의 코드 탐험), ramen: (로이의 라면가게), updated }
+// 문서 모양: { g12: true/false, g36: true/false, world: true/false(3D 세상 만들기), story: (4컷 동화 만들기), koko: (코코의 코드 탐험), ramen: (로이의 라면가게), updated }
 // START_OPEN = 선생님이 한 번도 누르지 않았을 때 열려 있는 것 (나머지는 닫혀 있음)
 (function () {
   const cfg = {
