@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>1~2학년 코딩교실 · 김정이 선생님</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="club.css?v=10">
+<link rel="stylesheet" href="club.css?v=11">
 <link href="https://fonts.googleapis.com/css2?family=Dongle:wght@700&display=swap" rel="stylesheet">
 <style>body footer{font-family:'Dongle',sans-serif!important;font-weight:700!important;font-size:25px!important;line-height:1!important;letter-spacing:0!important}</style>
 </head>
@@ -36,9 +36,9 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="zep.js?v=3"></script>
+<script src="zep.js?v=4"></script>
 <script>
-// [주소 이름, 칸 이름, 그림, 색, 연한 색, 사이트들, true면 카드를 누를 때 첫 사이트로 바로 들어감(우리 사이트만)]
+// [주소 이름, 칸 이름, 그림, 색, 연한 색, 사이트들, true면 카드를 누를 때 첫 사이트로 바로 들어감(우리 사이트만), 칸 전체를 잠그는 이름]
 // 사이트 = [이름, 그림, 주소, 잠금 이름] — 잠금 이름을 적으면 선생님 페이지에서 열고 닫음 (teacher.html에 같은 이름의 줄도 넣기, 처음부터 열어 둘 것은 zep.js의 START_OPEN에)
 window.CLUB = { zepKey: 'g12', cats: [
   ['typing', '타자 연습', 'key', '#f2668f', '#ffe3ec', [
@@ -61,8 +61,8 @@ window.CLUB = { zepKey: 'g12', cats: [
     ['풍선껌 기울이기', 'gumball', 'https://santatracker.google.com/gumball.html'],
     ['선물 튕기기', 'bounce', 'https://santatracker.google.com/presentbounce.html'] ]],
   ['craft', '블록크래프트', 'cube', '#1ba7bd', '#d9f3f7', [
-    ['튜토리얼', 'craftbasic', 'https://lalaclass.github.io/blockcraft/coding/', 'crafttuto'],
-    ['동물 마을', 'craftvillage', 'https://lalaclass.github.io/blockcraft/village/', 'craftvillage'] ]],
+    ['튜토리얼', 'craftbasic', 'https://lalaclass.github.io/blockcraft/coding/'],
+    ['동물 마을', 'craftvillage', 'https://lalaclass.github.io/blockcraft/village/'] ], false, 'craft'],
   ['zep', 'ZEP', 'zep', '#7464ee', '#e9e5ff', [
     ['학교', 'school', ['DEKZ7G', '9PgJOL', 'LBKZJ0']],
     ['폐교', 'ruin', ['8ZKWEq', '7RbkQb', 'gGwqeE']],
@@ -70,6 +70,6 @@ window.CLUB = { zepKey: 'g12', cats: [
     ['캠핑장', 'camp', ['yqeWXL', '7RG0AV', 'AOzV6X']] ]],
 ] };
 </script>
-<script src="club.js?v=12"></script>
+<script src="club.js?v=13"></script>
 </body>
 </html>

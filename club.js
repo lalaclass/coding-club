@@ -24,13 +24,15 @@ document.addEventListener('click', e => {
 
 // 첫 화면: 칸 카드 (그림은 img/cards/, 칸 이름과 그림 이름이 다른 것만 ART에 적음)
 const ART = { block: 'mid', python: 'turtle' };
+// 칸 전체 잠금: ZEP은 열릴 때까지 잠김, 잠금 이름이 적힌 칸은 선생님이 닫으면 잠김
+const shutCat = ([id, , , , , , , lock]) => id === 'zep' ? !zepOpen : !!(lock && opened && !ZEP.isOpen(opened, lock));
 function drawHome() {
-  document.getElementById('home').innerHTML = CATS.map(([id, name, , c, , sites, direct]) => `
-    <a class="cat${id === 'zep' && !zepOpen ? ' locked' : ''}" ${direct ? `href="${sites[0][2]}" data-ours` : `href="#${id}"`} style="--c:${c}">
+  document.getElementById('home').innerHTML = CATS.map(cat => { const [id, name, , c, , sites, direct] = cat, shut = shutCat(cat); return `
+    <a class="cat${shut ? ' locked' : ''}" ${direct ? `href="${sites[0][2]}" data-ours` : `href="#${id}"`} style="--c:${c}">
       <span class="art"><img src="img/cards/${ART[id] || id}.webp?v=1" alt=""></span>
       <span class="name pop">${name}</span>
-      ${id === 'zep' ? `<span class="lk">${svg('lock')}잠겨 있어요</span>` : ''}
-    </a>`).join('');
+      ${shut ? `<span class="lk">${svg('lock')}잠겨 있어요</span>` : ''}
+    </a>`; }).join('');
 }
 
 // 들어간 화면: 사이트 카드
@@ -40,17 +42,17 @@ function drawInside(id) {
   const home = document.getElementById('home'), inside = document.getElementById('inside');
   document.body.classList.toggle('in', !!cat);   // 들어간 화면에서는 위쪽 제목·띠를 숨김
   if (!cat) { home.hidden = false; inside.hidden = true; return; }
-  const [, name, ic, c, t, sites] = cat;
+  const [, name, ic, c, t, sites, , catLock] = cat, shut = shutCat(cat);
   inside.style.cssText = `--c:${c};--t:${t}`;
   document.getElementById('iname').innerHTML = `<span class="ico">${svg(ic)}</span>${name}`;
   let html;
-  if (id === 'zep' && !zepOpen) {
+  if (shut) {
     html = `<div class="shut">${svg('lock')}<div><b class="pop">지금은 잠겨 있어요</b><span>선생님이 열어 주면 들어갈 수 있어요</span></div></div>`;
   } else if (id === 'zep') {
     html = sites.map(([n, img, codes]) => `<div class="site">${win(img, `<span class="rooms">${codes.map((k, i) =>
       `<a href="https://zep.us/play/${k}" target="_blank">${i + 1}번 방</a>`).join('')}</span>`)}<b>${n}</b></div>`).join('');
   } else {
-    html = sites.map(([n, img, url, lock]) => lock && !opened
+    html = sites.map(([n, img, url, lock]) => (lock || catLock) && !opened
       ? `<div class="site wait">${win(img)}<b>${n}</b></div>`   // 열렸는지 읽는 동안(잠깐)은 모양만 보이고 안 눌림
       : lock && !ZEP.isOpen(opened, lock)
       ? `<div class="site off">${win(img, `<span class="lk">${svg('lock')}잠겨 있어요</span>`)}<b>${n}</b></div>`
@@ -58,7 +60,7 @@ function drawInside(id) {
   }
   const box = document.getElementById('sites');
   box.innerHTML = html;
-  box.dataset.n = (id === 'zep' && !zepOpen) ? 0 : sites.length;   // 사이트 수에 따라 카드 크기
+  box.dataset.n = shut ? 0 : sites.length;   // 사이트 수에 따라 카드 크기
   home.hidden = true; inside.hidden = false; window.scrollTo(0, 0);
 }
 function route() { drawInside(location.hash.slice(1)); }
