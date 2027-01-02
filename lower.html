@@ -38,11 +38,11 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="zep.js?v=2"></script>
 <script>
-// [주소 이름, 칸 이름, 그림, 색, 연한 색, 사이트들]
+// [주소 이름, 칸 이름, 그림, 색, 연한 색, 사이트들, true면 카드를 누를 때 첫 사이트로 바로 들어감(우리 사이트만)]
 // 사이트 = [이름, 그림, 주소, 잠금 이름] — 잠금 이름을 적으면 선생님 페이지에서 열고 닫음 (teacher.html에 같은 이름의 줄도 넣기, 처음부터 열어 둘 것은 zep.js의 START_OPEN에)
 window.CLUB = { zepKey: 'g12', cats: [
   ['typing', '타자 연습', 'key', '#f2668f', '#ffe3ec', [
-    ['마카롱 타자연습', 'macaron', 'https://lalaclass.github.io/macaron-typing-V2/'] ]],
+    ['마카롱 타자연습', 'macaron', 'https://lalaclass.github.io/macaron-typing-V2/'] ], true],
   ['basic', '컴퓨터 기초', 'pc', '#4f7fe8', '#e2ebff', [
     ['코딩 놀이터', 'playground', 'https://lalaclass.github.io/coding-playground-V2/'],
     ['그림판', 'crayon', 'https://lalaclass.github.io/crayon-sketchbook/'] ]],
@@ -70,6 +70,6 @@ window.CLUB = { zepKey: 'g12', cats: [
     ['캠핑장', 'camp', ['yqeWXL', '7RG0AV', 'AOzV6X']] ]],
 ] };
 </script>
-<script src="club.js?v=11"></script>
+<script src="club.js?v=12"></script>
 </body>
 </html>

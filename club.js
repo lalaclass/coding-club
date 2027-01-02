@@ -25,8 +25,8 @@ document.addEventListener('click', e => {
 // 첫 화면: 칸 카드 (그림은 img/cards/, 칸 이름과 그림 이름이 다른 것만 ART에 적음)
 const ART = { block: 'mid', python: 'turtle' };
 function drawHome() {
-  document.getElementById('home').innerHTML = CATS.map(([id, name, , c]) => `
-    <a class="cat${id === 'zep' && !zepOpen ? ' locked' : ''}" href="#${id}" style="--c:${c}">
+  document.getElementById('home').innerHTML = CATS.map(([id, name, , c, , sites, direct]) => `
+    <a class="cat${id === 'zep' && !zepOpen ? ' locked' : ''}" ${direct ? `href="${sites[0][2]}" data-ours` : `href="#${id}"`} style="--c:${c}">
       <span class="art"><img src="img/cards/${ART[id] || id}.webp?v=1" alt=""></span>
       <span class="name pop">${name}</span>
       ${id === 'zep' ? `<span class="lk">${svg('lock')}잠겨 있어요</span>` : ''}
