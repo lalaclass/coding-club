@@ -44,6 +44,7 @@ body.upper .crumb { --j1: #ffb377; --j2: #ee7a37; --j3: #b0521a; }
   background: #fff7d8; color: #7a5a10; font-weight: 800; font-size: 14px; padding: 6px 12px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
 .cat.locked .lk svg { width: 16px; height: 16px; }
 /* 1~2학년은 카드 7장: 윗줄 4장, 아랫줄 3장을 가운데로 */
+body.lower:not(.in) main, body.lower .top { width: min(1340px, calc(100% - 64px)); }
 .lower .cats { grid-template-columns: repeat(8, 1fr); }
 .lower .cat { grid-column: span 2; }
 .lower .cat:nth-child(5) { grid-column: 2 / span 2; }
