@@ -36,7 +36,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="zep.js?v=2"></script>
+<script src="zep.js?v=3"></script>
 <script>
 // [주소 이름, 칸 이름, 그림, 색, 연한 색, 사이트들, true면 카드를 누를 때 첫 사이트로 바로 들어감(우리 사이트만)]
 // 사이트 = [이름, 그림, 주소, 잠금 이름] — 잠금 이름을 적으면 선생님 페이지에서 열고 닫음 (teacher.html에 같은 이름의 줄도 넣기, 처음부터 열어 둘 것은 zep.js의 START_OPEN에)
@@ -56,13 +56,13 @@ window.CLUB = { zepKey: 'g12', cats: [
     ['도토리 코딩', 'dotori', 'https://lalaclass.github.io/block-class/'],
     ['엔트리', 'entry', 'https://playentry.org/ws/new?type=normal&mode=block&lang=ko'],
     ['헬로메이플', 'maple', 'https://www.hellomaple.org/ko/web-play'] ]],
-  ['craft', '블록크래프트', 'cube', '#1ba7bd', '#d9f3f7', [
-    ['튜토리얼', 'craftbasic', 'https://lalaclass.github.io/blockcraft/coding/'],
-    ['동물 마을', 'craftvillage', 'https://lalaclass.github.io/blockcraft/village/'] ]],
   ['santa', '산타 놀이', 'gift', '#e14b45', '#ffe1df', [
     ['산타 꾸미기', 'selfie', 'https://santatracker.google.com/santaselfie.html'],
     ['풍선껌 기울이기', 'gumball', 'https://santatracker.google.com/gumball.html'],
     ['선물 튕기기', 'bounce', 'https://santatracker.google.com/presentbounce.html'] ]],
+  ['craft', '블록크래프트', 'cube', '#1ba7bd', '#d9f3f7', [
+    ['튜토리얼', 'craftbasic', 'https://lalaclass.github.io/blockcraft/coding/', 'crafttuto'],
+    ['동물 마을', 'craftvillage', 'https://lalaclass.github.io/blockcraft/village/', 'craftvillage'] ]],
   ['zep', 'ZEP', 'zep', '#7464ee', '#e9e5ff', [
     ['학교', 'school', ['DEKZ7G', '9PgJOL', 'LBKZJ0']],
     ['폐교', 'ruin', ['8ZKWEq', '7RbkQb', 'gGwqeE']],
